@@ -7,7 +7,7 @@ A full-stack sneaker e-commerce application built with Angular (frontend) and Sp
 MyStreeT is a capstone project that demonstrates foundational full-stack development skills including:
 - Modern frontend development with Angular
 - RESTful API design with Spring Boot
-- Database management with PostgreSQL/H2
+- Database management with MySql
 - Authentication and authorization
 - Shopping cart and checkout flow
 - Admin product management
