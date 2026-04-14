@@ -1,0 +1,103 @@
+<div class="container">
+  <div class="product-detail-container">
+    <!-- Back Button -->
+    <button class="btn btn-secondary back-btn" (click)="goBack()">
+      ← Back to Products
+    </button>
+
+    <!-- Error Message -->
+    @if (errorMessage()) {
+      <div class="alert alert-error">
+        {{ errorMessage() }}
+      </div>
+    }
+
+    <!-- Success Message -->
+    @if (successMessage()) {
+      <div class="alert alert-success">
+        {{ successMessage() }}
+      </div>
+    }
+
+    <!-- Loading State -->
+    @if (isLoading()) {
+      <div class="loading">
+        <div class="spinner"></div>
+        <p>Loading product...</p>
+      </div>
+    }
+
+    <!-- Product Details -->
+    @if (!isLoading() && product()) {
+      <div class="product-content">
+        <div class="product-image">
+          <img [src]="product()!.imageUrl" [alt]="product()!.name" />
+        </div>
+
+        <div class="product-info">
+          <h1>{{ product()!.name }}</h1>
+          <p class="brand">{{ product()!.brand }}</p>
+          <p class="price">${{ product()!.price }}</p>
+
+          <div class="description">
+            <h3>Description</h3>
+            <p>{{ product()!.description }}</p>
+          </div>
+
+          <div class="stock-info">
+            <span class="stock-label">Stock:</span>
+            <span class="stock-value">{{ product()!.stockQty }} units</span>
+          </div>
+
+          <!-- Size Selection -->
+          <div class="size-selection">
+            <label>Select Size:</label>
+            <div class="size-buttons">
+              @for (size of availableSizes(); track size) {
+                <button
+                  class="size-btn"
+                  [class.selected]="selectedSize() === size"
+                  (click)="selectedSize.set(size)"
+                >
+                  {{ size }}
+                </button>
+              }
+            </div>
+          </div>
+
+          <!-- Quantity Selection -->
+          <div class="quantity-selection">
+            <label>Quantity:</label>
+            <div class="quantity-controls">
+              <button class="qty-btn" (click)="decreaseQuantity()">-</button>
+              <input
+                type="number"
+                [(ngModel)]="quantity"
+                min="1"
+                readonly
+              />
+              <button class="qty-btn" (click)="increaseQuantity()">+</button>
+            </div>
+          </div>
+
+          <!-- Add to Cart Button -->
+          <button
+            class="btn btn-primary add-to-cart-btn"
+            (click)="addToCart()"
+            [disabled]="!selectedSize() || product()!.stockQty === 0"
+          >
+            @if (product()!.stockQty > 0) {
+              <span>Add to Cart</span>
+            } @else {
+              <span>Out of Stock</span>
+            }
+          </button>
+
+          <a routerLink="/cart" class="btn btn-secondary view-cart-btn">
+            View Cart
+          </a>
+        </div>
+      </div>
+    }
+  </div>
+</div>

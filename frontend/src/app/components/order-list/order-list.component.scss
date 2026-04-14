@@ -1,0 +1,233 @@
+.order-list-container {
+  padding: 24px 20px;
+  background-color: #f5f5f5;
+  min-height: 80vh;
+
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #111111;
+    margin-bottom: 24px;
+  }
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 60px 40px;
+  background-color: white;
+  border: 1px solid #e7e7e7;
+  max-width: 600px;
+  margin: 40px auto;
+
+  .empty-icon {
+    font-size: 64px;
+    margin-bottom: 20px;
+  }
+
+  h2 {
+    font-size: 24px;
+    margin-bottom: 12px;
+    color: #111111;
+  }
+
+  p {
+    font-size: 16px;
+    color: #565959;
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+}
+
+/* Orders List */
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.order-card {
+  background: white;
+  border: 1px solid #e7e7e7;
+  border-radius: 8px;
+  overflow: hidden;
+
+  .order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #e7e7e7;
+    background-color: #f9f9f9;
+
+    .order-info {
+      h3 {
+        font-size: 18px;
+        font-weight: 700;
+        color: #111111;
+        margin: 0 0 4px 0;
+      }
+
+      .order-date {
+        font-size: 14px;
+        color: #565959;
+        margin: 0;
+      }
+    }
+
+    .status-badge {
+      padding: 6px 14px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+
+      &.status-pending {
+        background-color: #fff3cd;
+        color: #856404;
+      }
+
+      &.status-processing {
+        background-color: #cce5ff;
+        color: #004085;
+      }
+
+      &.status-shipped {
+        background-color: #d1ecf1;
+        color: #0c5460;
+      }
+
+      &.status-delivered {
+        background-color: #d4edda;
+        color: #155724;
+      }
+    }
+  }
+
+  .order-items {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    .order-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #f0f2f2;
+
+      &:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      img {
+        width: 80px;
+        height: 80px;
+        object-fit: contain;
+        background-color: #f9f9f9;
+        border-radius: 4px;
+      }
+
+      .item-details {
+        flex: 1;
+
+        h4 {
+          font-size: 16px;
+          font-weight: 600;
+          color: #0066c0;
+          margin: 0 0 4px 0;
+          cursor: pointer;
+
+          &:hover {
+            color: #c45500;
+            text-decoration: underline;
+          }
+        }
+
+        .item-brand {
+          font-size: 13px;
+          color: #565959;
+          margin: 0 0 4px 0;
+        }
+
+        .item-meta {
+          font-size: 12px;
+          color: #565959;
+          margin: 0;
+        }
+      }
+
+      .item-price {
+        p {
+          font-size: 18px;
+          font-weight: 700;
+          color: #b12704;
+          margin: 0;
+        }
+      }
+    }
+  }
+
+  .order-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-top: 1px solid #e7e7e7;
+    background-color: #f9f9f9;
+
+    .order-total {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 16px;
+      color: #111111;
+
+      .total-amount {
+        font-size: 22px;
+        font-weight: 700;
+        color: #b12704;
+      }
+    }
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .order-list-container {
+    h1 {
+      font-size: 24px;
+    }
+  }
+
+  .order-card {
+    .order-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .order-items {
+      .order-item {
+        flex-wrap: wrap;
+
+        img {
+          width: 60px;
+          height: 60px;
+        }
+      }
+    }
+
+    .order-footer {
+      flex-direction: column;
+      gap: 16px;
+      align-items: stretch;
+
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  }
+}

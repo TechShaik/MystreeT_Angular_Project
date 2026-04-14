@@ -1,0 +1,50 @@
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  padding: 20px;
+}
+
+.login-card {
+  max-width: 450px;
+  width: 100%;
+
+  h1 {
+    margin-bottom: 30px;
+    text-align: center;
+    color: #333;
+  }
+
+  form {
+    .form-group {
+      margin-bottom: 20px;
+
+      input.error {
+        border-color: #dc3545;
+      }
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+  }
+
+  .register-link {
+    margin-top: 20px;
+    text-align: center;
+    color: #666;
+
+    a {
+      color: #007bff;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}

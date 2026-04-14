@@ -1,0 +1,91 @@
+<div class="container">
+  <div class="product-list-container">
+    <h1>Our Sneaker Collection</h1>
+
+    <!-- Filters -->
+    <div class="filters card">
+      <h3>Filters</h3>
+      <div class="filter-group">
+        <label for="brand">Brand</label>
+        <select
+          id="brand"
+          [(ngModel)]="selectedBrand"
+          (change)="applyFilters()"
+        >
+          <option value="">All Brands</option>
+          @for (brand of availableBrands(); track brand) {
+            <option [value]="brand">{{ brand }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="size">Size</label>
+        <select
+          id="size"
+          [(ngModel)]="selectedSize"
+          (change)="applyFilters()"
+        >
+          <option value="">All Sizes</option>
+          @for (size of availableSizes(); track size) {
+            <option [value]="size">{{ size }}</option>
+          }
+        </select>
+      </div>
+
+      @if (selectedBrand() || selectedSize()) {
+        <button class="btn btn-secondary" (click)="clearFilters()">
+          Clear Filters
+        </button>
+      }
+    </div>
+
+    <!-- Error Message -->
+    @if (errorMessage()) {
+      <div class="alert alert-error">
+        {{ errorMessage() }}
+      </div>
+    }
+
+    <!-- Loading State -->
+    @if (isLoading()) {
+      <div class="loading">
+        <div class="spinner"></div>
+        <p>Loading products...</p>
+      </div>
+    }
+
+    <!-- Product Grid -->
+    @if (!isLoading() && filteredProducts().length > 0) {
+      <div class="product-grid">
+        @for (product of filteredProducts(); track product.id) {
+          <div class="product-card card">
+            <img [src]="product.imageUrl" [alt]="product.name" />
+            <div class="product-info">
+              <h3>{{ product.name }}</h3>
+              <p class="brand">{{ product.brand }}</p>
+              <p class="price">${{ product.price }}</p>
+              <div class="sizes">
+                <span class="sizes-label">Sizes:</span>
+                <span class="sizes-list">{{ product.sizesCsv }}</span>
+              </div>
+              <a [routerLink]="['/products', product.id]" class="btn btn-primary">
+                View Details
+              </a>
+            </div>
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Empty State -->
+    @if (!isLoading() && filteredProducts().length === 0 && !errorMessage()) {
+      <div class="empty-state">
+        <p>No products found matching your filters.</p>
+        <button class="btn btn-primary" (click)="clearFilters()">
+          Clear Filters
+        </button>
+      </div>
+    }
+  </div>
+</div>

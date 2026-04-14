@@ -1,0 +1,111 @@
+<div class="container order-detail-container">
+  @if (order()) {
+    <div class="back-btn">
+      <a routerLink="/orders" class="btn btn-secondary">← Back to Orders</a>
+    </div>
+
+    <div class="order-header-section">
+      <div class="order-title">
+        <h1>Order Details</h1>
+        <p class="order-number">Order #{{ order()!.orderNumber }}</p>
+      </div>
+      <div class="order-status">
+        <span class="status-badge" [class]="'status-' + order()!.status">
+          {{ order()!.status | uppercase }}
+        </span>
+      </div>
+    </div>
+
+    <div class="order-content">
+      <!-- Order Items -->
+      <div class="order-main">
+        <div class="section-card">
+          <h2>Order Items</h2>
+          <div class="items-list">
+            @for (item of order()!.items; track item.productId + item.size) {
+              <div class="order-item">
+                <img [src]="item.imageUrl" [alt]="item.productName">
+                <div class="item-details">
+                  <h3>{{ item.productName }}</h3>
+                  <p class="brand">{{ item.brand }}</p>
+                  <p class="item-meta">Size: {{ item.size }} | Quantity: {{ item.quantity }}</p>
+                </div>
+                <div class="item-price">
+                  <p class="unit-price">${{ item.price }} each</p>
+                  <p class="total-price">${{ (item.price * item.quantity).toFixed(2) }}</p>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Shipping Address -->
+        <div class="section-card">
+          <h2>Shipping Address</h2>
+          <div class="address-info">
+            <p class="name">{{ order()!.shippingAddress.firstName }} {{ order()!.shippingAddress.lastName }}</p>
+            <p>{{ order()!.shippingAddress.address }}</p>
+            <p>{{ order()!.shippingAddress.city }}, {{ order()!.shippingAddress.state }} {{ order()!.shippingAddress.zipCode }}</p>
+            <p class="phone">Phone: {{ formatPhone(order()!.shippingAddress.phone) }}</p>
+            <p class="email">Email: {{ order()!.email }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Summary Sidebar -->
+      <div class="order-sidebar">
+        <div class="section-card">
+          <h2>Order Summary</h2>
+
+          <div class="summary-info">
+            <div class="info-row">
+              <span class="label">Order Date:</span>
+              <span class="value">{{ order()!.orderDate | date: 'MMM d, y' }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Order Number:</span>
+              <span class="value">{{ order()!.orderNumber }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Status:</span>
+              <span class="value">{{ order()!.status | titlecase }}</span>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="price-summary">
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span>${{ order()!.totalAmount.toFixed(2) }}</span>
+            </div>
+            <div class="summary-row">
+              <span>Shipping</span>
+              <span class="free-tag">FREE</span>
+            </div>
+            <div class="summary-row">
+              <span>Tax</span>
+              <span>$0.00</span>
+            </div>
+            <div class="divider"></div>
+            <div class="summary-row total">
+              <span>Order Total</span>
+              <span class="total-amount">${{ order()!.totalAmount.toFixed(2) }}</span>
+            </div>
+          </div>
+
+          <div class="order-actions">
+            <a routerLink="/products" class="btn btn-primary">Continue Shopping</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <!-- Order Not Found -->
+    <div class="not-found">
+      <h2>Order Not Found</h2>
+      <p>The order you're looking for doesn't exist.</p>
+      <a routerLink="/orders" class="btn btn-primary">View All Orders</a>
+    </div>
+  }
+</div>

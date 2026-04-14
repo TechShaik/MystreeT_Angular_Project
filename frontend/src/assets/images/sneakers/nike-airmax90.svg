@@ -1,0 +1,67 @@
+<svg width="400" height="300" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#e0f2fe;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#bae6fd;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="shoe1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2563eb;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1e40af;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow1">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+      <feOffset dx="2" dy="4" result="offsetblur"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.3"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="400" height="300" fill="url(#bg1)"/>
+
+  <!-- Shadow -->
+  <ellipse cx="200" cy="240" rx="140" ry="20" fill="rgba(0,0,0,0.15)"/>
+
+  <!-- Air Max 90 Sneaker -->
+  <g filter="url(#shadow1)">
+    <!-- Sole -->
+    <path d="M 80 200 Q 90 210 120 215 L 280 215 Q 290 210 295 200 L 280 205 L 120 205 Z" fill="#f5f5f5" stroke="#d1d5db" stroke-width="1"/>
+
+    <!-- Main body -->
+    <path d="M 90 140 Q 85 160 85 180 L 95 200 L 285 200 Q 295 190 298 175 Q 300 160 295 145 L 280 130 Q 200 125 140 125 Q 100 128 90 140 Z" fill="url(#shoe1)"/>
+
+    <!-- Upper panel -->
+    <path d="M 140 125 Q 160 115 200 115 L 280 130 Q 250 120 200 118 Q 160 120 140 125 Z" fill="#60a5fa"/>
+
+    <!-- Nike swoosh -->
+    <path d="M 120 155 Q 180 140 240 155 Q 200 165 140 170 Z" fill="white" opacity="0.9"/>
+
+    <!-- Air Max window -->
+    <ellipse cx="130" cy="195" rx="18" ry="12" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
+    <ellipse cx="130" cy="195" rx="12" ry="8" fill="#dbeafe" opacity="0.6"/>
+
+    <!-- Laces area -->
+    <rect x="180" y="135" width="8" height="35" rx="2" fill="#1e3a8a" opacity="0.7"/>
+    <rect x="195" y="135" width="8" height="35" rx="2" fill="#1e3a8a" opacity="0.7"/>
+    <rect x="210" y="135" width="8" height="35" rx="2" fill="#1e3a8a" opacity="0.7"/>
+
+    <!-- Toe cap -->
+    <path d="M 280 180 Q 295 175 298 165 L 295 175 Q 290 185 280 188 Z" fill="#3b82f6"/>
+
+    <!-- Heel counter -->
+    <path d="M 85 180 Q 82 170 85 160 L 88 168 Q 87 175 88 182 Z" fill="#1e40af"/>
+
+    <!-- Accent lines -->
+    <line x1="100" y1="150" x2="270" y2="150" stroke="white" stroke-width="1" opacity="0.3"/>
+    <line x1="95" y1="165" x2="275" y2="165" stroke="white" stroke-width="1" opacity="0.3"/>
+  </g>
+
+  <!-- Brand label -->
+  <text x="200" y="270" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Air Max 90</text>
+  <text x="200" y="290" font-family="Arial, sans-serif" font-size="16" fill="#64748b" text-anchor="middle">NIKE</text>
+</svg>

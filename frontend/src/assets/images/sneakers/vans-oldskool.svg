@@ -1,0 +1,8 @@
+<svg width="400" height="400" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="400" fill="#F8FAFC"/>
+  <path d="M100 254 Q150 204 200 224 T300 254" stroke="#1E293B" stroke-width="9" fill="none"/>
+  <ellipse cx="200" cy="282" rx="116" ry="37" fill="#0F172A" opacity="0.8"/>
+  <rect x="124" y="244" width="152" height="56" rx="28" fill="#334155"/>
+  <text x="200" y="350" font-family="Arial, sans-serif" font-size="20" fill="#0F172A" text-anchor="middle" font-weight="bold">Old Skool</text>
+  <text x="200" y="375" font-family="Arial, sans-serif" font-size="14" fill="#64748B" text-anchor="middle">Vans</text>
+</svg>

@@ -1,0 +1,67 @@
+<svg width="400" height="300" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgJordan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#fee2e2;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#fecaca;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="redLeather" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#dc2626;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#991b1b;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadowJ">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+      <feOffset dx="2" dy="4"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.3"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="400" height="300" fill="url(#bgJordan)"/>
+  <ellipse cx="200" cy="240" rx="140" ry="20" fill="rgba(0,0,0,0.15)"/>
+
+  <g filter="url(#shadowJ)">
+    <!-- Sole (white/cream) -->
+    <path d="M 80 200 Q 90 215 120 220 L 280 220 Q 295 215 300 200 L 285 210 L 115 210 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+
+    <!-- Midsole -->
+    <path d="M 85 185 L 95 200 L 285 200 L 295 185 Z" fill="white"/>
+
+    <!-- Lower body (white) -->
+    <path d="M 90 140 Q 88 160 90 180 L 95 185 L 280 185 Q 285 175 288 160 Q 290 145 285 135 L 90 140 Z" fill="white" stroke="#e5e7eb" stroke-width="1"/>
+
+    <!-- Upper body (red) -->
+    <path d="M 140 105 Q 160 95 200 93 L 280 105 L 285 135 L 200 130 Q 150 132 90 140 L 100 115 Q 120 108 140 105 Z" fill="url(#redLeather)"/>
+
+    <!-- Swoosh (white) -->
+    <path d="M 110 150 Q 170 135 250 150 Q 210 160 130 165 Z" fill="white" stroke="#f3f4f6" stroke-width="1"/>
+
+    <!-- Toe box (white) -->
+    <path d="M 270 165 Q 285 160 288 150 L 285 160 Q 280 170 270 173 Z" fill="#f9fafb"/>
+
+    <!-- Collar (red) -->
+    <ellipse cx="105" cy="115" rx="15" ry="20" fill="url(#redLeather)"/>
+    <ellipse cx="105" cy="115" rx="10" ry="15" fill="#7f1d1d"/>
+
+    <!-- Lace holes -->
+    <circle cx="170" cy="125" r="3" fill="#374151"/>
+    <circle cx="185" cy="122" r="3" fill="#374151"/>
+    <circle cx="200" cy="120" r="3" fill="#374151"/>
+    <circle cx="215" cy="122" r="3" fill="#374151"/>
+    <circle cx="230" cy="125" r="3" fill="#374151"/>
+
+    <!-- Panel lines -->
+    <path d="M 150 140 L 155 110" stroke="#991b1b" stroke-width="2" opacity="0.5"/>
+    <path d="M 240 142 L 245 112" stroke="#991b1b" stroke-width="2" opacity="0.5"/>
+
+    <!-- Wing logo area -->
+    <circle cx="110" cy="150" r="12" fill="#dc2626" opacity="0.3"/>
+  </g>
+
+  <text x="200" y="270" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#991b1b" text-anchor="middle">Air Jordan 1</text>
+  <text x="200" y="290" font-family="Arial, sans-serif" font-size="16" fill="#64748b" text-anchor="middle">NIKE</text>
+</svg>
